@@ -21,3 +21,7 @@ Las demas funcionalidades estan correctamente hechas:
 3. Identificar los productos/SKU más vendidos.
 4. Ver cuánto ha vendido cada vendedor.
 5. Consultar la información de los pedidos.
+
+
+Dentro de la carpeta public estan las evidencias de la pagina.
+Se tiene que subir la data a la BD, yo tengo el backup, tambien lo adjunto en la carpeta public
