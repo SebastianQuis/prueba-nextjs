@@ -110,6 +110,7 @@ export const getPaginationVentas = async ({
                 { sku: { contains: search, mode: "insensitive" } },
                 { categoria: { contains: search, mode: "insensitive" } },
                 { distrito: { contains: search, mode: "insensitive" } },
+                { cliente: { contains: search, mode: "insensitive" } },
             ],
             AND: [
                 ...(from

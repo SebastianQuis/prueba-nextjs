@@ -1,5 +1,9 @@
+export const instant = false;
+
+
 import { Suspense } from "react";
 import TableVentas from "./table";
+import SearchVentas from "./search";
 
 interface Props {
     searchParams: Promise<{
@@ -23,7 +27,7 @@ export default async function TablePage(props: Props) {
 
     return (
         <div className="flex flex-col gap-5">
-            {/* <SearchOutlook /> */}
+            <SearchVentas />
 
             <Suspense key={search + currentPage} fallback={<p>Loading...</p>}>
                 <TableVentas currentPage={currentPage} search={search} from={from} to={to} />
