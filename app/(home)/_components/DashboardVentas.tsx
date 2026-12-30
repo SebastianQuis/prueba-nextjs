@@ -8,12 +8,15 @@ import {
 } from "@/components/ui/card"
 import { formatearNumero } from "@/src/helpers/formatearNumero";
 import { ChartApex } from "@/components/ui/chart-apex";
+import { getVendedorvendedores } from "@/app/actions/vendedor/get";
 
 
 async function DashboardVentas() {
 
     const { ok, ventas } = await getTotalVentas();
     const { data } = await getVentasPorMes();
+    const { vendedores } = await getVendedorvendedores();
+
 
     if (!ok) {
         return <p>Error al cargar las ventas</p>;
@@ -39,8 +42,8 @@ async function DashboardVentas() {
     return (
         <div className="flex flex-col gap-4">
 
-            <div className="grid grid-cols-3 gap-4">
-                <Card className="max-w-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Card >
                     <CardHeader>
                         <CardTitle>Total Ventas</CardTitle>
                         <CardDescription>
@@ -52,7 +55,7 @@ async function DashboardVentas() {
                     </CardContent>
                 </Card>
 
-                <Card className="max-w-sm">
+                <Card >
                     <CardHeader>
                         <CardTitle>SKU más vendido</CardTitle>
                         <CardDescription>
@@ -66,7 +69,7 @@ async function DashboardVentas() {
                 </Card>
             </div>
 
-            <div className="">
+            <div>
                 <Card>
                     <CardHeader>
                         <CardTitle>Ventas por mes</CardTitle>
@@ -137,6 +140,39 @@ async function DashboardVentas() {
                             height={200}
                         />
                     </CardContent>
+                </Card>
+            </div>
+
+            <div>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Ventas por vendedor</CardTitle>
+                        <CardDescription>
+                            Descripción de las ventas por vendedor
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+
+                        <div className="flex gap-3 flex-wrap justify-center">
+                            {vendedores.map((vendedor) => {
+                                const totalVentas = vendedor.ventas.reduce((acc, venta) => acc + venta.total_pen.toNumber(), 0);
+
+                                return (
+                                    <div
+                                        key={vendedor.id}
+                                        className="flex flex-wrap gap-3 border px-4 py-2 rounded-xl shadow-md items-center justify-center"
+                                    >
+                                        <div>
+                                            <h1 className="text-xs capitalize">{vendedor.vendedor}</h1>
+                                            <p className="font-bold text-lg">S/ {formatearNumero(totalVentas)}</p>
+                                            <span className="text-xs text-muted-foreground">Total ventas</span>
+                                        </div>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                    </CardContent>
+
                 </Card>
             </div>
 

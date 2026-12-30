@@ -1,5 +1,6 @@
 'use server';
 
+import { Prisma } from "@/src/generated/prisma/client";
 import prisma from "@/src/lib/prisma";
 
 
@@ -74,3 +75,92 @@ export const getVentasPorMes = async () => {
         };
     }
 };
+
+
+interface PaginationOtions {
+    page?: number;
+    take?: number;
+    search?: string;
+    from?: string;
+    to?: string;
+}
+
+export const getPaginationVentas = async ({
+    page = 1,
+    take = 30,
+    search = "",
+    from = "",
+    to = "",
+}: PaginationOtions) => {
+
+
+    if (Number.isNaN(Number(page))) page = 1;
+    if (page < 1) page = 1;
+
+
+    const toMasUnDia = to ? new Date(to).setDate(new Date(to).getDate() + 1) : null;
+
+
+    try {
+        const whereCondition: Prisma.VentaWhereInput = {
+            OR: [
+                { pedido: { contains: search, mode: "insensitive" } },
+                { marca: { contains: search, mode: "insensitive" } },
+                { estado: { contains: search, mode: "insensitive" } },
+                { sku: { contains: search, mode: "insensitive" } },
+                { categoria: { contains: search, mode: "insensitive" } },
+                { distrito: { contains: search, mode: "insensitive" } },
+            ],
+            AND: [
+                ...(from
+                    ? [
+                        {
+                            fecha: {
+                                gte: new Date(from),
+                            },
+                        },
+                    ]
+                    : []),
+                ...(to
+                    ? [
+                        {
+                            fecha: {
+                                lte: toMasUnDia ? new Date(toMasUnDia) : new Date(to),
+                            },
+                        },
+                    ]
+                    : []),
+            ]
+        };
+
+        const ventas = await prisma.venta.findMany({
+            take: take,
+            skip: (page - 1) * take,
+            where: whereCondition,
+            // orderBy: [
+            //     { fecha: 'desc' },
+            // ],
+            // include: {
+
+            // }
+        });
+
+        const totalVentas = await prisma.venta.count({
+            where: whereCondition,
+        });
+
+        const totalPages = Math.ceil(totalVentas / take);
+
+        return {
+            currentPage: page,
+            totalPages: totalPages,
+            ventas: ventas,
+        }
+
+
+    } catch (error) {
+        throw new Error(`No se puede obtener las ventas: ${error}`);
+
+    }
+
+}
