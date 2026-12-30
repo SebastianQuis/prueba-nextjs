@@ -1,0 +1,110 @@
+[
+  {
+    "id": "setDefault.Venta.cantidad",
+    "label": "Set default on \"Venta\".\"cantidad\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "cantidad",
+        "table": "Venta"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"cantidad\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "cantidad"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"cantidad\" on \"Venta\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"cantidad\"",
+        "sql": "ALTER TABLE \"public\".\"Venta\" ALTER COLUMN \"cantidad\" SET DEFAULT 0"
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "setDefault.Venta.precio_unit",
+    "label": "Set default on \"Venta\".\"precio_unit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "precio_unit",
+        "table": "Venta"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"precio_unit\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "precio_unit"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"precio_unit\" on \"Venta\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"precio_unit\"",
+        "sql": "ALTER TABLE \"public\".\"Venta\" ALTER COLUMN \"precio_unit\" SET DEFAULT '0'::numeric"
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "setDefault.Venta.total_pen",
+    "label": "Set default on \"Venta\".\"total_pen\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "total_pen",
+        "table": "Venta"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"total_pen\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "total_pen"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"total_pen\" on \"Venta\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"total_pen\"",
+        "sql": "ALTER TABLE \"public\".\"Venta\" ALTER COLUMN \"total_pen\" SET DEFAULT '0'::numeric"
+      }
+    ],
+    "postcheck": []
+  }
+]

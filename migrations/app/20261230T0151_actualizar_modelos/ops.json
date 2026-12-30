@@ -1,0 +1,284 @@
+[
+  {
+    "id": "alterNullability.dropNotNull.Venta.canal",
+    "label": "Drop NOT NULL on \"Venta\".\"canal\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "canal",
+        "table": "Venta"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"canal\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "canal"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"canal\" on \"Venta\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"canal\"",
+        "sql": "ALTER TABLE \"public\".\"Venta\" ALTER COLUMN \"canal\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"canal\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "canal",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.Venta.categoria",
+    "label": "Drop NOT NULL on \"Venta\".\"categoria\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "categoria",
+        "table": "Venta"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"categoria\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "categoria"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"categoria\" on \"Venta\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"categoria\"",
+        "sql": "ALTER TABLE \"public\".\"Venta\" ALTER COLUMN \"categoria\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"categoria\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "categoria",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.Venta.distrito",
+    "label": "Drop NOT NULL on \"Venta\".\"distrito\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "distrito",
+        "table": "Venta"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"distrito\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "distrito"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"distrito\" on \"Venta\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"distrito\"",
+        "sql": "ALTER TABLE \"public\".\"Venta\" ALTER COLUMN \"distrito\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"distrito\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "distrito",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.Venta.marca",
+    "label": "Drop NOT NULL on \"Venta\".\"marca\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "marca",
+        "table": "Venta"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"marca\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "marca"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"marca\" on \"Venta\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"marca\"",
+        "sql": "ALTER TABLE \"public\".\"Venta\" ALTER COLUMN \"marca\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"marca\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "marca",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.Venta.medio_pago",
+    "label": "Drop NOT NULL on \"Venta\".\"medio_pago\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "medio_pago",
+        "table": "Venta"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"medio_pago\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "medio_pago"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"medio_pago\" on \"Venta\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"medio_pago\"",
+        "sql": "ALTER TABLE \"public\".\"Venta\" ALTER COLUMN \"medio_pago\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"medio_pago\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "medio_pago",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.Venta.sku",
+    "label": "Drop NOT NULL on \"Venta\".\"sku\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "sku",
+        "table": "Venta"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"sku\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "sku"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"sku\" on \"Venta\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"sku\"",
+        "sql": "ALTER TABLE \"public\".\"Venta\" ALTER COLUMN \"sku\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"sku\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Venta",
+          "sku",
+          "YES"
+        ]
+      }
+    ]
+  }
+]

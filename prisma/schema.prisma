@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  // url      = env("DATABASE_URL")
+}
+
+model User {
+  id    Int     @id @default(autoincrement())
+  email String  @unique
+  name  String?
+}
+
+model Vendedor {
+  id       Int    @id @default(autoincrement())
+  vendedor String
+  codigo   String
+
+  ventas Venta[]
+}
+
+model Venta {
+  id          Int      @id @default(autoincrement())
+  pedido      String
+  fecha       DateTime
+  cliente     String?
+  canal       String?
+  estado      String
+  sku         String?
+  producto    String
+  marca       String?
+  categoria   String?
+  cantidad    Int      @default(0)
+  precio_unit Decimal  @default(0)
+  total_pen   Decimal  @default(0)
+  medio_pago  String?
+  distrito    String?
+
+  vendedorId Int?
+  vendedor   Vendedor? @relation(fields: [vendedorId], references: [id])
+}
